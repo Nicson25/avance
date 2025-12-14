@@ -1,0 +1,373 @@
+@font-face {
+    font-family: 'Parfumerie';
+    src: url('parfumerie-script-regular.otf')format('opentype');
+}
+@font-face {
+    font-family: 'Le Jour Serif';
+    src: url('le-jour-serif.ttf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+}
+
+img{
+    max-width: 100%;
+}
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.header{
+    background: linear-gradient(
+        rgba(232, 229, 229, 0.64)
+    ),
+   url('img/caf.jpg');
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 20px 0 0 0;
+}
+.menu{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logo{
+    color: brown;
+    font-size: 25px;
+    font-weight: 700; /*grosor de la letra*/
+    text-transform: uppercase;/*mayuscula*/
+}
+.header-txt{
+    text-align: center;
+    padding: 100px;
+    font-size: 20px;
+    line-height: 1;
+    color: rgb(33, 31, 32);
+    margin-bottom: 20px;
+}
+/*boton frases*/
+.btn-1{
+    display: inline-block;
+    padding: 11px 35px;
+    color: rgb(245, 251, 251);
+    text-transform: uppercase;
+    background: linear-gradient(
+        90deg,
+        rgba(245,99,72,1) 0%,
+        rgba(254,140,32,1) 100%
+    );
+    font-weight: bold;
+    font-size: 20px;
+    opacity: 1;
+    margin-top: 70px;
+     border-radius: 5px;
+}
+.parfumerie{
+    font-family:'Parfumerie', cursive;
+    font-size: 175px;
+    display: inline-block;
+    margin-top: -100px;
+}
+.lejour{
+    font-family: 'Le Jour Serif', serif;
+    font-size: 50px;
+    display: inline-block;
+    margin-top: 50px;
+}
+/*---------Segunda Pagina---------------*/
+.top-bar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(8px);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+/*mejora la barra de busqueda-centrar*/
+.top-bar input{
+    min-width: 250px; /*longitud de la barra*/
+    margin: 0 20px; /*separacion lados*/
+    border-radius: 5px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #bbb;
+    margin: 0 20px;
+}
+/*botones superiores*/
+.top-buttons{
+    display: flex;
+    position: relative;
+    align-items: center;
+    flex-wrap: nowrap; /*se acomoda si no hay espacio*/
+    gap: 10px;
+}
+.top-buttons button{
+    padding: 10px 20px;
+    border: none;
+    background: chocolate;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+/*mensaje aleatorio seguna pagina*/
+.mensaje-frase{
+    text-align: center;
+    font-size: 20px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: bold;   /*negrita*/
+    color: #333;
+    padding: 15px 25px;
+    margin: 15px auto 20px auto;
+    max-width: 600px;
+    /*borde decorativo*/
+    border: 2px dashed chocolate;  /*tipo borde*/
+    border-radius: 15px;
+
+    background-color: #fff8f0; /*fondo sutil*/
+    box-shadow: 0 4px 10px rgba(0,0,0,0,0.1);  /*sombra suave*/
+    position: relative;
+    top: 25px;
+    /*efecto transicion al cambiar la frase*/
+    opacity: 1;
+    transition: opacity 0.5s ease; 
+    margin-top: 60px; 
+}
+/*titulo menu*/
+.titulo-categorias{
+    text-align: center;
+    font-family: 'Parfumerie', cursive;
+    font-size: 95px;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    color: black;
+}
+/*grid productos*/
+.productos-grid{
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: clamp(20px, 4vw, 40px); /*espacio se adapta al tamaño pantalla*/
+   
+    justify-items: center; /*centra dentro de la columna*/
+}
+/*marco blanco*/
+.productos{
+    background: white;
+    padding: 10px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /*sombra suave*/
+    width: 220px;
+    animation: aparecerSuave 0.6 ease-out forwards;
+    transition: transform 0.3 ease, box-shadow 0.3s ease;
+}
+.productos img{
+    width: 100%;
+    height: 180px;  /*altura fija igual para todos*/
+    object-fit: cover; /*recorta sin deformar*/
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+.productos h3{
+    font-family: 'Le Jour Serif', serif;
+    font-size: 15px;
+    font-style: normal;
+    margin-top: 10px;
+}
+.productos:hover{
+    transform: translateY(-8px) scale(1.03); /*sube un poco*/
+    box-shadow: 0 8px 25px rgba(0,0,0,0,0.18);/*sombra al levantarse*/
+}
+.productos:hover img{
+    transform: scale(1.05);
+}
+/*no aparecer por estilo previo*/
+.hide{
+    display: none;
+}
+/*fondo diferente para cada categoria*/
+#menu{
+    background: linear-gradient(
+    rgba(232, 229, 229, 0.64)
+    ),
+   url('img/categorias.jpg');
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    padding-top: 28px; /* aumenta espacio con la barra superficie*/
+    padding-bottom: 40px;
+}
+/*responsive pantallas pequeñas*/
+@media(max-width: 700px){
+    .top-bar{
+        flex-wrap: wrap;
+    }
+    .top-bar input{
+        order: 2;
+        width: 100%;
+        margin: 10px 0;
+    }
+    .top-buttons{
+        width: 100%;
+        justify-content: center;/*reparte los botones*/
+        order: 3;
+        flex-wrap: wrap;
+    }
+    .logo-top{
+        order: 1;
+        width: 100%;
+        text-align: center;
+    }
+}
+/*animacion al aparecer*/
+@keyframes aparecerSuave{
+    0%{
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*----------metodos de pago ejemplo -------------*/
+.metodos-pago{
+    border: 1px solid #ccc;
+    padding: 5px;  /*espacio interno*/
+    border-radius: 20px;
+    background-color: #f9f9f9;
+    max-width: 315px;   /*ancho maximo reducido*/
+    width: 90%;    
+    /*margin: 60px auto 40px auto;   /*centrado horizontal*/
+    margin: 40px auto 20px auto;
+    text-align: center;
+    position: relative;
+}
+.metodos-img{
+    display: flex;
+    justify-content: center;   /*centra horizontalmente las imagenes*/
+    gap: 10px;  /*separacione entre imagenes*/
+    margin-top: -10px; /*separacion del titulo*/
+    flex-wrap: wrap;
+}
+.metodos-img img{
+    width: 65px; /*aumenta tamaño*/
+    height: auto;   /*mantiene proporcion*/
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+.metodos-img img:hover{
+    transform: scale(1.1);
+}
+/*parte de boton ingresar - menu despliegue*/
+.dropdown{
+    position: relative;
+    display: inline-block;
+}
+.dropbtn{
+    padding: 10px 20px;
+    background: chocolate;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+/*contenido oculto*/
+.dropdown-content{
+    display: none;
+    top: 100%;
+    right: 0;
+    position: absolute;
+    background-color: #fff;
+    min-width: 160px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 1000;
+}
+/*link menu*/
+.dropdown-content a{
+    color: black;
+    padding: 12px 16px;
+    display: block;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background: #fff;
+}
+/*iniciar sesion*/
+.login-dropdown{
+    display: none;
+    position: absolute;
+    top: 88px;
+    right: 15px;
+    background: #fff;
+    width: 300px;
+    padding: 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    z-index: 2000;
+}
+.login-dropdown input{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+.login-dropdown button{
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    background: #b8612e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.error{
+    color: maroon;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 5px;
+}
+#registerDropdown{
+    display: none;
+}
+
+

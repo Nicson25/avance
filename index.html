@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantilla</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="arch.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="menu container">
+            <a href="#" class="logo">logo</a>
+        </div>
+        <div class="header-content container">
+            <div class="header-txt">
+                <h1><span class="parfumerie">Bienvenido A</span></h1>
+                <h2><span class="lejour" >¡Maison Sabor!</span></h2>
+                <button type="button" class="btn-1" id="menuBtn" >informacion</button>
+            </div>
+        </div>
+    </header>
+        <!----------------seccion categoria----------------->
+        <!-----------categoria o menu---------->
+    <section id="menu" style="display: none;">
+        <div class="top-bar">
+            <a href="#" class="logo">logo</a>
+            <input type="text" id="Busqueda" placeholder="Buscar Productos...">
+            <!---------------menu de ingreso y registro------------>
+            <div class="top-buttons">
+                <div class="dropdown">
+                    <button class="dropbtn" id="btningresar">Ingresar</button>
+                    <div class="dropdown-content">
+                        <a href="#" id="openlogin">Iniciar Sesión</a>
+                        <a href="#" id="openRegister">Registro</a>
+                    </div>
+                </div>
+                <!------------------- inicio de sesion--------------->
+                <div class="login-dropdown" id="loginDropdown">
+                    <input type="text" id="loginUser" placeholder="Usuario">
+                    <input type="password" id="loginpass" placeholder="contraseña">
+                    <button class="btn-login" id="btn-login">Entrar</button>
+                    <p class="error" id="loginerror"></p>
+                </div>
+                <!---------------------------registro-------------------->
+                <div class="login-dropdown" id="registerDropdown">
+                    <h3>Registro</h3>
+                    <input type="text" id="reguser" placeholder="Usuario">
+                    <input type="password" id="regpass" placeholder="Contraseña">
+                    <input type="password" id="regpass2" placeholder="Confirmar Contraseña">
+                    <button class="btn-login" id="btnregister">Registrarse</button>
+                    <p class="error" id="registererror"></p>
+                </div>
+                <button id="btnCarrito"> Carrito <span id="carritoCount">0</span></button>
+            </div>
+        </div>
+        <div class="mensaje-frase" id="frase">
+            ¿Qué se te antoja disfrutar hoy?
+        </div>
+        <h2 class="titulo-categorias"> Menu</h2>
+        <!------------categorias------------------>
+        <div class="productos-grid">
+            <div class="productos">
+                <img src="img/caf.jpg">
+                <h3>Cafe Y Bebidas Caliente</h3>
+            </div>
+            <div class="productos">
+                <img src="img/Panaderia-y-reposteria-dulce-01-1.png">
+                <h3>Bebidas Frias Sin Cafe</h3>
+            </div>
+                <div class="productos">
+                <img src="img/Panaderia-y-reposteria-dulce-01-1.png">
+                <h3>Panaderia Y Pasteleria</h3>
+            </div>
+                <div class="productos">
+                <img src="img/Panaderia-y-reposteria-dulce-01-1.png">
+                <h3>Snacks Y Acompañamientos</h3>
+            </div>
+        </div>
+        <!-------- metodos de pago ejemplos ------>
+        <div class="metodos-pago">
+            <h3>Métodos De Pago</h3>
+            <div class="metodos-img">
+                <img src="img/Mastercard.png"alt="Mastercard">
+                <img src="img/visa.png" alt="visa">
+                <img src="img/daviplata.png" alt="daviplata">
+                <img src="img/Nequi.png" alt="Nequi">
+            </div>           
+        </div>
+    </section>
+</body>
+</html>
